@@ -143,6 +143,10 @@ Modifikasi `game_wasm/src/lib.rs` (dan/atau `public/index.html`) dengan menambah
 * **Opsi 3 - Custom Map & Obstacle:** Rancang ulang `MAP` menjadi puzzle lantai es (momentum dan interpolasi kecepatan) yang memuat rintangan dinding (proyeksi ortogonal) dan minimal dua NPC Trainer yang memiliki sudut pandang berbeda.
 * **Opsi 4 - Visualisasi Vektor / Sprite AI (Bonus):** Ganti kotak warna dengan *spritesheet* 16×16 yang dibuat dengan AI, atau gambar garis vektor arah hadap Trainer langsung di *framebuffer*.
 
+#### Implementasi yang dipilih: Wind Zone
+
+Tile bernilai `3` menandai zona angin berwarna kuning yang berada di jalur rumput. Saat pemain berada di zona tersebut, game menambahkan gaya konstan $\mathbf{w} = (0.04, 0.0)$ ke kecepatan setiap frame. Komponen `x` positif mendorong pemain ke kanan, sedangkan komponen `y` nol berarti tidak ada dorongan vertikal. Di luar zona, perilaku gerak yang sudah ada tetap digunakan.
+
 ---
 
 ## 6. Rubrik Penilaian (Microsoft Teams)
